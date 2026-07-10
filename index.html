@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Logins</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📋 Block Logins</h1>
+            <button class="close-btn">&times;</button>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Block Type, Block Criteria, Login Type -->
+            <div class="form-section">
+                <!-- Block Type -->
+                <div class="form-group">
+                    <div class="form-group-title">Block Type</div>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" id="block-login" name="block-type" value="login" checked />
+                            Block Login
+                        </label>
+                        <label>
+                            <input type="radio" id="block-exam" name="block-type" value="exam" />
+                            Block Exam Result
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Block Criteria -->
+                <div class="form-group">
+                    <div class="form-group-title">Block Criteria</div>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" id="fee-outstanding" name="criteria" value="fee" checked />
+                            Fee Outstanding
+                        </label>
+                        <label>
+                            <input type="radio" id="library-dues" name="criteria" value="library" />
+                            Library Dues
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Login Type -->
+                <div class="form-group">
+                    <div class="form-group-title">Login Type</div>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" id="login-parent" name="login-type" value="parent" checked />
+                            Parent
+                        </label>
+                        <label>
+                            <input type="radio" id="login-teacher" name="login-type" value="teacher" />
+                            Teacher
+                        </label>
+                        <label>
+                            <input type="radio" id="login-admin" name="login-type" value="admin" />
+                            Admin
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Class, Stream, Section Selection -->
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="class-select">Class</label>
+                    <select id="class-select" name="class">
+                        <option value="">Select Class</option>
+                        <option value="pg-a">P.G - A</option>
+                        <option value="nur-a">NUR - A</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="stream-select">Stream</label>
+                    <select id="stream-select" name="stream">
+                        <option value="">Select Stream</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="section-select">Section</label>
+                    <select id="section-select" name="section">
+                        <option value="">Select Section</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Session and Populate -->
+            <div class="session-row">
+                <div class="filter-group">
+                    <label for="session-select">Session</label>
+                    <select id="session-select" name="session">
+                        <option value="2024-2025">2024-2025</option>
+                        <option value="2023-2024">2023-2024</option>
+                    </select>
+                </div>
+                <button class="populate-btn" type="button">POPULATE</button>
+            </div>
+
+            <!-- Filter Options -->
+            <div class="filter-adv-row">
+                <div class="filter-adv-group">
+                    <label for="admin-filter">Filter List On Adm. No.</label>
+                    <input type="text" id="admin-filter" name="admin-filter" placeholder="Enter Admin Number" />
+                </div>
+                <div class="filter-adv-group">
+                    <label for="status-select">Status</label>
+                    <select id="status-select" name="status">
+                        <option value="all">All</option>
+                        <option value="active">Active</option>
+                        <option value="blocked">Blocked</option>
+                    </select>
+                </div>
+                <div class="filter-list-options">
+                    <label>
+                        <input type="radio" id="filter-all" name="filter-list" value="all" checked />
+                        All
+                    </label>
+                    <label>
+                        <input type="radio" id="filter-revert" name="filter-list" value="revert" />
+                        Revert
+                    </label>
+                    <label>
+                        <input type="radio" id="filter-none" name="filter-list" value="none" />
+                        None
+                    </label>
+                </div>
+            </div>
+
+            <!-- Student Data Table -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Adm. No.</th>
+                            <th>Student Name</th>
+                            <th>Class - Sec</th>
+                            <th>Father Name</th>
+                            <th>Login Id</th>
+                            <th>Password</th>
+                            <th>User Status</th>
+                            <th>Select</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-table-body">
+                        <!-- Table rows are populated dynamically by script.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button class="btn-block-class" type="button">BLOCK CLASS</button>
+                <button class="btn-unblock" type="button">UNBLOCK</button>
+                <button class="btn-block" type="button">BLOCK</button>
+                <button class="btn-cancel" type="button">CANCEL</button>
+                <button class="btn-exit" type="button">EXIT</button>
+            </div>
+
+            <div class="note">F7 - Auto Unblock Criteria</div>
+        </div>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="custom-modal-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
